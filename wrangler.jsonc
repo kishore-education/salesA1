@@ -7,7 +7,7 @@
     {
       "binding": "DB",
       "database_name": "flame-sales",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "b249696c-d477-42bc-989c-5ec0ffbb6aef",
       "migrations_dir": "./migrations"
     }
   ]
