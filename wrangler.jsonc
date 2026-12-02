@@ -6,7 +6,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "flame-sales",
+      "database_name": "flames_sales",
       "database_id": "b249696c-d477-42bc-989c-5ec0ffbb6aef",
       "migrations_dir": "./migrations"
     }
