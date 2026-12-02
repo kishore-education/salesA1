@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist/
+.venv/
+.venv-runtime/
+__pycache__/
+.env
+*.py[cod]
+backend/*.db
+backend/d1-*.sql
+desktop-build/
+flame-api.spec
+.wrangler/

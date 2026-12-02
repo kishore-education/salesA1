@@ -1,0 +1,49 @@
+{
+  "name": "gas-agency-sales-forecast",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0"
+  },
+  "main": "desktop/main.cjs",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.5",
+    "wrangler": "^4.170.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start:all": "node scripts/start-all.js",
+    "dev:cloudflare": "npm run build && wrangler pages dev dist",
+    "deploy:cloudflare": "npm run build && wrangler pages deploy dist --project-name flame-sales",
+    "d1:create": "wrangler d1 create flame-sales",
+    "d1:migrate:local": "wrangler d1 migrations apply flame-sales --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply flame-sales --remote",
+    "typecheck": "tsc --noEmit",
+    "desktop:build-backend": "node scripts/build-desktop-backend.js",
+    "desktop:dist": "npm run build && npm run desktop:build-backend && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.flame.sales",
+    "productName": "Flame Sales",
+    "directories": { "output": "release" },
+    "files": ["desktop/main.cjs", "package.json"],
+    "extraResources": [
+      { "from": "dist", "to": "frontend", "filter": ["**/*"] },
+      { "from": "desktop-build/backend/flame-api", "to": "backend", "filter": ["**/*"] },
+      { "from": "backend/flame.db", "to": "flame.db" }
+    ],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
