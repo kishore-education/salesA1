@@ -1,14 +1,20 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "flame-sales",
-  "compatibility_date": "2026-12-02",
-  "pages_build_output_dir": "./dist",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "flames_sales",
-      "database_id": "b249696c-d477-42bc-989c-5ec0ffbb6aef",
-      "migrations_dir": "./migrations"
-    }
-  ]
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "flame-sales",
+	"compatibility_date": "2026-12-02",
+	"pages_build_output_dir": "./dist",
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "flames_sales",
+			"database_id": "b249696c-d477-42bc-989c-5ec0ffbb6aef",
+			"migrations_dir": "./migrations"
+		},
+		{
+			"binding": "flame_sales",
+			"database_name": "flame-sales",
+			"database_id": "298f82ab-904d-44e3-8ee9-4b58ed3be4d1",
+			"remote": true
+		}
+	]
 }
